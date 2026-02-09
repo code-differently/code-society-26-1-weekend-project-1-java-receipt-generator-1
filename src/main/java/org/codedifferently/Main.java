@@ -1,17 +1,88 @@
 package org.codedifferently;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-public class Main {
-    static void main() {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        IO.println(String.format("Hello and welcome!"));
+import java.util.Random;
+import java.util.Scanner;
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            IO.println("i = " + i);
+//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
+// click the <icon src="AllIcons.Actions.Execute"/> icon in  the gutter.
+public class Main {
+    public static void main(String[] args) {
+        Scanner input = new Scanner( System.in);
+
+
+        System.out.println(" Welcome to Maxx's Boutique");
+
+        System.out.println("Enter your name: ");
+        String name = input.next();
+
+        System.out.println("Input budget: ");
+        double budget = input.nextDouble();;
+        input.nextLine();
+
+        System.out.println("Enter coupon code: ");
+        String code = input.next();
+
+        int idNumber = RandomGen.generateVisitId();
+        double stateTax = RandomGen.stateTax();
+        double discountAmt = RandomGen.discountTotal();
+
+        double firstItem = RandomGen.itemPrice();
+        double secondItem = RandomGen.itemPrice();
+        double thirdItem = RandomGen.itemPrice();
+
+        double subTotal = Calculations.subTotalBill(firstItem,secondItem,thirdItem);
+        double taxTotal = Calculations.calculateTax(subTotal,stateTax);
+        double total = Calculations.totalBeforeDiscount(subTotal, taxTotal);
+        discountAmt = Receipt.applyExtraCoupon(discountAmt,code);
+
+        double  discountedTotal = Calculations.finalTotalBill(total,discountAmt);
+        double roundedTotal = Calculations.roundedUp(discountedTotal);
+
+        Receipt.printReceipt(
+                name,
+                code,
+                idNumber,
+                discountAmt,
+                firstItem,
+                secondItem,
+                thirdItem,
+                subTotal,
+                taxTotal,
+                roundedTotal
+        );
+
+        double remaining = budget - roundedTotal;
+        if(remaining >= 0) {
+            System.out.printf("You have $%.2f left in your budget.%n", remaining);
         }
+        else {
+            System.out.printf("You are $%.2f over your budget!%n");
+
+        }
+        input.close();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     }
-}
+    }
+

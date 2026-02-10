@@ -1,17 +1,38 @@
 package org.codedifferently;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-public class Main {
-    static void main() {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        IO.println(String.format("Hello and welcome!"));
+import java.util.Scanner;
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            IO.println("i = " + i);
-        }
+public class Main {
+    public static void main(String[] args) {
+        Scanner scr = new Scanner(System.in);
+
+        System.out.println("Enter your name: ");
+        String name = scr.nextLine();
+
+        System.out.println("Enter your budget: ");
+        double budget = scr.nextDouble();
+        scr.nextLine(); // consume leftover newline
+
+        System.out.println("Enter a coupon code: ");
+        String couponCode = scr.nextLine();
+
+        // Create a Receipt object
+        Receipt receipt = new Receipt();
+        receipt.generateItemPrices(); // generates 3 separate items
+        receipt.calculateSubtotal();
+        receipt.applyCoupon(couponCode);
+        receipt.calculateTax();
+        receipt.calculateFinalTotal();
+
+        // Create a Visit object
+        Visit visit = new Visit(name);
+        visit.generateReceiptCode();
+        boolean withinBudget = visit.checkBudget(receipt.finalTotal, budget);
+
+        // Print the receipt
+        System.out.println("\n--- Receipt ---");
+        visit.printReceiptCode();
+        receipt.printReceiptDetails();
+        System.out.println("Within budget: " + withinBudget);
     }
 }
